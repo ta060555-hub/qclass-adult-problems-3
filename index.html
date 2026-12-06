@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大人的煩惱，小學生來解答｜</title>
+  <!-- 載入 Google Fonts: Noto Sans TC 與 Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FFFFFF',
+            candyCream: '#FFFDF7',
+            candySky: '#EAF6FF',
+            candyMint: '#E8FBF4',
+            candyPeach: '#FFF0EA',
+            candyLemon: '#FFFBE0',
+            candyLavender: '#F3EEFF',
+            ink: '#18181B',
+            mutedInk: '#52525B',
+            lineInk: '#18181B',
+            popYellow: '#FFE600',
+            popCoral: '#FF6B6B',
+            popAqua: '#00D2B8',
+            popSky: '#38BDF8',
+            popLavender: '#C084FC',
+            popPeach: '#FF9E7D',
+            popOrange: '#FB923C',
+          },
+          boxShadow: {
+            bubble: '6px 6px 0 #18181B',
+            softCard: '4px 4px 0 #18181B',
+            floatBtn: '4px 4px 0 #18181B',
+            popAquaShadow: '5px 5px 0 #00D2B8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 純淨無點點：明亮柔和彩色漸層底色 */
+    body {
+      background-color: #FFFDF7;
+      background-image: linear-gradient(135deg, #FFFDF7 0%, #EAF6FF 48%, #E8FBF4 100%);
+      color: #18181B;
+      overflow-x: hidden;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 對話氣泡左側小三角 */
+    .speech-tail-left::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 28px;
+      width: 0;
+      height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-right: 12px solid #18181B;
+    }
+
+    .speech-tail-left::after {
+      content: '';
+      position: absolute;
+      left: -8.5px;
+      top: 29.5px;
+      width: 0;
+      height: 0;
+      border-top: 7.5px solid transparent;
+      border-bottom: 7.5px solid transparent;
+      border-right: 9.5px solid #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-popYellow selection:text-ink">
+
+  <!-- ========================================================= -->
+  <!-- 頂部導覽、彩色火柴人徽章與步驟進度列                      -->
+  <!-- ========================================================= -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-6 pb-2 sm:px-6 sm:pt-8">
+    <div class="bg-paper border-2 border-lineInk rounded-3xl p-4 sm:p-5 shadow-popAquaShadow flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+        <!-- 活動主標題與彩色火柴人徽章 -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-popYellow border-2 border-lineInk flex items-center justify-center shrink-0">
+            <svg class="w-8 h-8 text-lineInk" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13" cy="12" r="4" fill="#FFFDF7" />
+              <path d="M13 16V29" />
+              <path d="M13 20L22 16" />
+              <path d="M13 21L8 26" />
+              <path d="M13 29L9 39" />
+              <path d="M13 29L17 39" />
+              <path d="M23 8H40C41.7 8 43 9.3 43 11V20C43 21.7 41.7 23 40 23H28L24 27V23H23C21.3 23 20 21.7 20 20V11C20 9.3 21.3 8 23 8Z" fill="#00D2B8" />
+              <path d="M25 13.5H38" />
+              <path d="M25 17.5H34" />
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-candyMint border border-lineInk text-xs font-bold text-ink mb-1">
+              <span class="w-2 h-2 rounded-full bg-popCoral border border-lineInk"></span>
+              <span>大人提問・小學生妙答</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-bold text-ink leading-snug">大人的煩惱，小學生來解答</h1>
+          </div>
+        </div>
+
+        <!-- 步驟進度指示器 -->
+        <nav aria-label="填寫步驟進度" class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 bg-candyCream p-1.5 rounded-2xl border-2 border-lineInk">
+          <button
+            type="button"
+            id="step-indicator-1"
+            onclick="navigateToStep(1)"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-popYellow text-ink border border-lineInk">1</span>
+            <span>寫下煩惱</span>
+          </button>
+
+          <span class="text-mutedInk select-none text-xs font-bold">›</span>
+
+          <button
+            type="button"
+            id="step-indicator-2"
+            onclick="navigateToStep(2)"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-white border border-lineInk text-ink">2</span>
+            <span>顏色＋動物名稱</span>
+          </button>
+
+          <span class="text-mutedInk select-none text-xs font-bold">›</span>
+
+          <button
+            type="button"
+            id="step-indicator-3"
+            onclick="navigateToStep(3)"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-white border border-lineInk text-ink">3</span>
+            <span>送出完成</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 主內容區塊                                                -->
+  <!-- ========================================================= -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 sm:px-6 sm:py-6">
+
+    <!-- 全域提示訊息框（取代 alert） -->
+    <div id="toast-banner" class="hidden mb-4 bg-popYellow border-2 border-lineInk text-ink rounded-2xl px-4 py-3 shadow-softCard flex items-center justify-between gap-3 animate-pop-in" role="alert">
+      <div class="flex items-center gap-2.5 text-sm font-bold">
+        <span class="w-6 h-6 rounded-full border border-lineInk bg-popCoral text-white flex items-center justify-center text-xs font-bold shrink-0">!</span>
+        <span id="toast-message">請先完成必填內容喔！</span>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-xs font-bold text-ink bg-white hover:bg-candyCream px-2.5 py-1 rounded-lg border border-lineInk transition cursor-pointer">
+        知道了
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 第一步：寫下一個問題或煩惱                                -->
+    <!-- ========================================================= -->
+    <section id="step-1" class="animate-pop-in space-y-5">
+      <div class="relative bg-paper border-2 border-lineInk rounded-3xl p-5 sm:p-7 shadow-bubble speech-tail-left">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-popYellow border-2 border-lineInk text-xs font-bold text-ink">
+              <span>第一步・大人的煩惱對話框</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink leading-snug">
+              請寫下你現在的一個問題或煩惱
+            </h2>
+            <p class="text-sm sm:text-base text-mutedInk leading-relaxed">
+              把大人的煩惱交給小學生，聽聽看他們會用什麼可愛又直白的想法來解答！
+            </p>
+          </div>
+
+          <!-- 彩色火柴人線條插圖：抓頭思考＋問號泡泡 -->
+          <div class="hidden sm:flex items-center justify-center w-28 h-28 rounded-2xl bg-candyPeach border-2 border-lineInk shadow-softCard shrink-0">
+            <svg class="w-24 h-24 text-lineInk" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="81" cy="25" r="11" fill="#FFE600" />
+              <path d="M78.5 22C78.5 19.8 80.3 18 82.5 18C84.7 18 86.5 19.8 86.5 22C86.5 24.5 83.5 25.5 82.5 27.5V29" />
+              <circle cx="82.5" cy="32" r="1.2" fill="#18181B" stroke="none" />
+              <circle cx="44" cy="34" r="10" fill="#FFFDF7" />
+              <circle cx="41" cy="34" r="1.2" fill="#18181B" stroke="none" />
+              <circle cx="47" cy="34" r="1.2" fill="#18181B" stroke="none" />
+              <path d="M41.5 38.5C43 37.2 45 37.2 46.5 38.5" />
+              <path d="M44 44V68" />
+              <path d="M44 50L33 37L36 25" stroke="#FF6B6B" />
+              <path d="M44 50L55 37L52 25" stroke="#00D2B8" />
+              <path d="M44 68L33 86" />
+              <path d="M44 68L55 86" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 明確備註：一次一個問題就好 -->
+        <div class="mt-5 rounded-2xl bg-candySky border-2 border-lineInk px-4 py-3.5 flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-popCoral text-white border border-lineInk flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+            注
+          </div>
+          <div class="text-sm text-ink leading-relaxed">
+            <span class="font-bold">備註：</span>
+            一次一個問題就好！（如果有很多煩惱，歡迎送出後再填一個煩惱！）
+          </div>
+        </div>
+
+        <!-- 煩惱輸入區（無預設煩惱範例） -->
+        <div class="mt-6 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="trouble-input" class="block text-sm sm:text-base font-bold text-ink">
+              你的煩惱或問題 <span class="text-popCoral">*</span>
+            </label>
+            <span id="trouble-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-candyMint border border-lineInk text-ink">0 / 300 字</span>
+          </div>
+
+          <textarea
+            id="trouble-input"
+            rows="5"
+            maxlength="300"
+            placeholder="寫下你現在的一個煩惱……"
+            class="w-full rounded-2xl border-2 border-lineInk bg-candyCream focus:bg-white focus:outline-none focus:ring-2 focus:ring-popAqua p-4 text-sm sm:text-base text-ink placeholder:text-mutedInk transition leading-relaxed"
+          ></textarea>
+
+          <p id="trouble-error" class="hidden text-xs sm:text-sm font-bold text-ink bg-popCoral/30 border-2 border-lineInk rounded-xl px-3 py-2">
+            請先寫下一個煩惱或問題，才能前往下一步喔！
+          </p>
+        </div>
+
+        <!-- 底部按鈕列 -->
+        <div class="mt-7 pt-5 border-t-2 border-dashed border-lineInk/25 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-xs font-medium text-mutedInk text-center sm:text-left">
+            步驟 1 / 2・一次一個問題就好
+          </div>
+          <button
+            type="button"
+            onclick="goToStep2()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-popYellow hover:bg-amber-300 active:translate-y-0.5 text-ink font-bold text-sm sm:text-base border-2 border-lineInk shadow-floatBtn transition cursor-pointer"
+          >
+            <span>下一步</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 第二步：命名規則：顏色＋動物                                -->
+    <!-- ========================================================= -->
+    <section id="step-2" class="hidden animate-pop-in space-y-5">
+      <div class="relative bg-paper border-2 border-lineInk rounded-3xl p-5 sm:p-7 shadow-bubble speech-tail-left">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b-2 border-dashed border-lineInk/25">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-popAqua border-2 border-lineInk text-xs font-bold text-ink">
+              <span>第二步・命名規則（顏色 ＋ 動物）</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink leading-snug">
+              幫自己想一個「顏色 ＋ 動物」的名稱
+            </h2>
+            <p class="text-sm sm:text-base text-mutedInk leading-relaxed">
+              例如：<strong class="text-ink bg-candyLemon px-1.5 py-0.5 rounded border border-lineInk">藍色小兔子</strong>。看看下方顏色帶來的感覺與動物平常的形象，<strong>點擊卡片會自動帶入</strong>，也可以直接在輸入框自由微調！
+            </p>
+          </div>
+
+          <!-- 彩色火柴人線條插圖：舉手發問的小學生火柴人 -->
+          <div class="hidden sm:flex items-center justify-center w-28 h-28 rounded-2xl bg-candyLavender border-2 border-lineInk shadow-softCard shrink-0">
+            <svg class="w-24 h-24 text-lineInk" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="76" cy="21" r="8" fill="#FF9E7D" />
+              <path d="M73.5 29H78.5" />
+              <path d="M76 9V11M66 14L68 15.5M86 14L84 15.5" stroke="#FF6B6B" />
+              <circle cx="44" cy="35" r="10" fill="#FFFDF7" />
+              <circle cx="41" cy="35" r="1.2" fill="#18181B" stroke="none" />
+              <circle cx="47" cy="35" r="1.2" fill="#18181B" stroke="none" />
+              <path d="M41.5 39.5C43 41 45.5 41 47 39.5" />
+              <path d="M44 45V69" />
+              <path d="M44 51L32 58" stroke="#00D2B8" />
+              <path d="M44 51L57 40L64 28" stroke="#FF6B6B" />
+              <path d="M44 69L33 87" />
+              <path d="M44 69L55 87" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 12 種常見顏色參考（4 欄 × 3 列網格） -->
+        <div class="mt-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-ink flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-popCoral border border-lineInk inline-block"></span>
+              <span>一、顏色帶來的感覺參考（點擊自動帶入）</span>
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-candyPeach border border-lineInk text-ink">12 種常見顏色・4×3 網格</span>
+          </div>
+
+          <div id="color-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- 由 JavaScript 動態渲染 12 種常見顏色卡片 -->
+          </div>
+        </div>
+
+        <!-- 12 種常見動物參考（4 欄 × 3 列網格） -->
+        <div class="mt-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-ink flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-popAqua border border-lineInk inline-block"></span>
+              <span>二、動物平常給人的形象參考（點擊自動帶入）</span>
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-candyMint border border-lineInk text-ink">12 種常見動物・4×3 網格</span>
+          </div>
+
+          <div id="animal-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- 由 JavaScript 動態渲染 12 種常見動物卡片 -->
+          </div>
+        </div>
+
+        <!-- 名稱輸入、微調與即時對話框預覽 -->
+        <div class="mt-7 rounded-3xl bg-candyLemon border-2 border-lineInk p-4 sm:p-6 shadow-softCard">
+          <h3 class="text-sm sm:text-base font-bold text-ink mb-4">
+            三、確認你的「顏色 ＋ 動物」名稱與對話框預覽
+          </h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="color-input" class="block text-xs sm:text-sm font-bold text-ink mb-1.5">
+                    顏色 <span class="text-popCoral">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="color-input"
+                    maxlength="12"
+                    placeholder="例如：藍色、黃色、粉紅色"
+                    oninput="handlePartsChange()"
+                    class="w-full rounded-xl border-2 border-lineInk bg-white focus:outline-none focus:ring-2 focus:ring-popAqua px-3.5 py-2.5 text-sm text-ink transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="animal-input" class="block text-xs sm:text-sm font-bold text-ink mb-1.5">
+                    動物 <span class="text-popCoral">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="animal-input"
+                    maxlength="14"
+                    placeholder="例如：小兔子、小貓、大象"
+                    oninput="handlePartsChange()"
+                    class="w-full rounded-xl border-2 border-lineInk bg-white focus:outline-none focus:ring-2 focus:ring-popCoral px-3.5 py-2.5 text-sm text-ink transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="nickname-input" class="block text-xs sm:text-sm font-bold text-ink">
+                    你的名稱（顏色＋動物，可自由微調） <span class="text-popCoral">*</span>
+                  </label>
+                  <button
+                    type="button"
+                    onclick="resetCombinedNickname()"
+                    class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-popAqua/40 hover:bg-popAqua text-ink border border-lineInk transition cursor-pointer"
+                  >
+                    重新組合顏色＋動物
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="nickname-input"
+                  maxlength="24"
+                  placeholder="例如：藍色小兔子"
+                  oninput="handleNicknameManualEdit()"
+                  class="w-full rounded-xl border-2 border-lineInk bg-white focus:outline-none focus:ring-2 focus:ring-popLavender px-3.5 py-2.5 text-sm font-bold text-ink transition"
+                />
+              </div>
+
+              <p id="name-error" class="hidden text-xs sm:text-sm font-bold text-ink bg-popCoral/30 border-2 border-lineInk rounded-xl px-3 py-2">
+                請填寫你的「顏色 ＋ 動物」名稱（例如：藍色小兔子）喔！
+              </p>
+            </div>
+
+            <!-- 即時對話框預覽 -->
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-2xl border-2 border-lineInk p-4 shadow-softCard space-y-3">
+                <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-lineInk/15 pb-2">
+                  <span class="text-xs font-bold text-mutedInk">對話框預覽</span>
+                  <span id="preview-nickname-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-popAqua text-ink border border-lineInk">
+                    尚未命名
+                  </span>
+                </div>
+
+                <div class="bg-candySky border-2 border-lineInk rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
+                  <p class="font-bold text-ink mb-1">
+                    <span id="preview-nickname-text">尚未命名</span> 的煩惱：
+                  </p>
+                  <p id="preview-trouble-text" class="text-mutedInk whitespace-pre-line break-words">
+                    （尚未填寫煩惱內容）
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部按鈕列 -->
+        <div class="mt-7 pt-5 border-t-2 border-dashed border-lineInk/25 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+          <button
+            type="button"
+            onclick="navigateToStep(1)"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-candyLavender hover:bg-purple-200 text-ink font-bold text-sm sm:text-base border-2 border-lineInk transition cursor-pointer"
+          >
+            <span aria-hidden="true">←</span>
+            <span>上一步</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="submitTroubleForm()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-popCoral hover:bg-rose-400 active:translate-y-0.5 text-ink font-bold text-sm sm:text-base border-2 border-lineInk shadow-floatBtn transition cursor-pointer"
+          >
+            <span>送出</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 第三步：送出完成確認畫面                                  -->
+    <!-- ========================================================= -->
+    <section id="step-3" class="hidden animate-pop-in space-y-5">
+      <div class="relative bg-paper border-2 border-lineInk rounded-3xl p-5 sm:p-7 shadow-bubble speech-tail-left">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-2 border-dashed border-lineInk/25">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-popYellow border-2 border-lineInk text-xs font-bold text-ink">
+              <span>已送出・等待小學生解答</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink">
+              已送出！你的煩惱已經出發囉！
+            </h2>
+            <p class="text-sm text-mutedInk">
+              感謝你的分享，小學生們準備好發揮創意來回答了。如果還有其他煩惱，隨時可以再填一個煩惱！
+            </p>
+          </div>
+
+          <!-- 彩色火柴人線條插圖：歡呼慶祝＋放大鏡火柴人 -->
+          <div class="hidden sm:flex items-center justify-center w-28 h-28 rounded-2xl bg-candyMint border-2 border-lineInk shadow-softCard shrink-0">
+            <svg class="w-24 h-24 text-lineInk" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="20" cy="22" r="3" fill="#FF6B6B" />
+              <circle cx="76" cy="20" r="3.5" fill="#FFE600" />
+              <path d="M28 18L31 23M66 14L63 20" stroke="#00D2B8" />
+              <circle cx="38" cy="32" r="8.5" fill="#FFFDF7" />
+              <circle cx="35.5" cy="32" r="1.1" fill="#18181B" stroke="none" />
+              <circle cx="40.5" cy="32" r="1.1" fill="#18181B" stroke="none" />
+              <path d="M35.8 36C37.2 37.6 39.2 37.6 40.6 36" />
+              <path d="M38 40.5V63" />
+              <path d="M38 47L25 36" stroke="#FF6B6B" />
+              <path d="M38 47L53 45" stroke="#00D2B8" />
+              <path d="M38 63L27 81" />
+              <path d="M38 63L49 81" />
+              <circle cx="62" cy="44" r="11" fill="#FFE600" />
+              <path d="M70 52L80 62" stroke-width="3.2" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 本次送出內容對話框 -->
+        <div class="mt-6 rounded-3xl bg-candyPeach border-2 border-lineInk p-5 space-y-4 shadow-softCard">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ink bg-white px-2.5 py-0.5 rounded-full border border-lineInk">已送出內容</span>
+            <span id="summary-time" class="text-xs font-bold text-mutedInk">剛剛</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-bold text-ink">你的名稱：</span>
+            <span id="summary-nickname" class="inline-flex items-center px-3.5 py-1 rounded-full text-sm font-bold bg-popAqua text-ink border-2 border-lineInk">
+              —
+            </span>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-lineInk p-4 space-y-1.5">
+            <p class="text-xs font-bold text-mutedInk">煩惱內容：</p>
+            <p id="summary-trouble" class="text-sm sm:text-base text-ink leading-relaxed whitespace-pre-line break-words">
+              —
+            </p>
+          </div>
+        </div>
+
+        <!-- 操作按鈕列 -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="navigateToStep(2)"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-candySky hover:bg-sky-200 text-ink text-sm font-bold border-2 border-lineInk transition cursor-pointer"
+          >
+            <span>← 返回修改名稱</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="startNewTrouble()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-popYellow hover:bg-amber-300 active:translate-y-0.5 text-ink font-bold text-sm sm:text-base border-2 border-lineInk shadow-floatBtn transition cursor-pointer"
+          >
+            <span>再填一個煩惱</span>
+            <span aria-hidden="true">＋</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="w-full max-w-4xl mx-auto px-4 py-5 text-center text-xs font-medium text-mutedInk">
+    大人的煩惱，小學生來解答・彩色火柴人＋對話框資料蒐集表單
+  </footer>
+
+  <script>
+    // =========================================================================
+    // Google Apps Script Web App 網址設定區（每次送出獨立傳送一筆 payload）
+    // =========================================================================
+    const GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx9VGMu8O-2H3YegwPXcahWddZHFl3I0q5h08UCyMEy0Vdi1eWMZ4o4ddl3JHkHjjP4/exec";
+
+    // 12 種常見顏色（4 欄 × 3 列網格）
+    const COLOR_OPTIONS = [
+      { name: '紅色', feeling: '熱情活力、勇敢直接、充滿衝勁', swatchClass: 'bg-red-400', activeBg: 'bg-red-100', textBadgeClass: 'text-ink' },
+      { name: '橙色', feeling: '開朗元氣、溫暖親切、像陽光一樣', swatchClass: 'bg-popOrange', activeBg: 'bg-orange-100', textBadgeClass: 'text-ink' },
+      { name: '黃色', feeling: '明亮樂觀、靈感滿滿、好奇心強', swatchClass: 'bg-popYellow', activeBg: 'bg-yellow-100', textBadgeClass: 'text-ink' },
+      { name: '綠色', feeling: '自然放鬆、生機勃勃、讓人安心', swatchClass: 'bg-emerald-400', activeBg: 'bg-emerald-100', textBadgeClass: 'text-ink' },
+      { name: '藍色', feeling: '冷靜理性、寬廣自在、像天空大海', swatchClass: 'bg-popSky', activeBg: 'bg-sky-100', textBadgeClass: 'text-ink' },
+      { name: '靛色', feeling: '沉穩內斂、深思熟慮、有神秘感', swatchClass: 'bg-indigo-400', activeBg: 'bg-indigo-100', textBadgeClass: 'text-ink' },
+      { name: '紫色', feeling: '奇幻想像、浪漫獨特、很有創意', swatchClass: 'bg-popLavender', activeBg: 'bg-purple-100', textBadgeClass: 'text-ink' },
+      { name: '粉紅色', feeling: '溫柔可愛、細膩貼心、甜甜的感覺', swatchClass: 'bg-pink-300', activeBg: 'bg-pink-100', textBadgeClass: 'text-ink' },
+      { name: '棕色', feeling: '踏實可靠、像大地與木頭一樣穩重', swatchClass: 'bg-amber-700', activeBg: 'bg-amber-100', textBadgeClass: 'text-white' },
+      { name: '白色', feeling: '純淨簡單、重新開始、清爽留白', swatchClass: 'bg-white', activeBg: 'bg-candyCream', textBadgeClass: 'text-ink' },
+      { name: '灰色', feeling: '低調平和、不搶戲、中立觀察', swatchClass: 'bg-zinc-400', activeBg: 'bg-zinc-100', textBadgeClass: 'text-ink' },
+      { name: '黑色', feeling: '酷帥俐落、有原則、鮮明有個性', swatchClass: 'bg-zinc-900', activeBg: 'bg-zinc-200', textBadgeClass: 'text-white' },
+    ];
+
+    // 12 種常見動物（4 欄 × 3 列網格）
+    const ANIMAL_OPTIONS = [
+      {
+        name: '小兔子',
+        trait: '耳朵靈敏、跳得很快、可愛機靈',
+        cardTint: 'bg-candyPeach',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9L7.5 3.5C7.2 2.4 8.6 1.8 9.2 2.8L11.5 8"/><path d="M15 9L16.5 3.5C16.8 2.4 15.4 1.8 14.8 2.8L12.5 8"/><circle cx="12" cy="14" r="6" fill="#FFFDF7"/><circle cx="10" cy="13.5" r="1" fill="#18181B" stroke="none"/><circle cx="14" cy="13.5" r="1" fill="#18181B" stroke="none"/><path d="M11 16.2C11.6 16.8 12.4 16.8 13 16.2"/></svg>`,
+      },
+      {
+        name: '小貓',
+        trait: '自在優雅、好奇心強、喜歡觀察',
+        cardTint: 'bg-candyLemon',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10L6 4.5L10 8"/><path d="M19 10L18 4.5L14 8"/><circle cx="12" cy="13.5" r="6.5" fill="#FFFDF7"/><circle cx="9.8" cy="13" r="1" fill="#18181B" stroke="none"/><circle cx="14.2" cy="13" r="1" fill="#18181B" stroke="none"/><path d="M10.5 16L12 17L13.5 16"/></svg>`,
+      },
+      {
+        name: '小狗',
+        trait: '忠誠熱情、愛交朋友、活力滿滿',
+        cardTint: 'bg-candySky',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9C4 9 3 11.5 4 14.5C4.5 16 6 16 6.5 15"/><path d="M18 9C20 9 21 11.5 20 14.5C19.5 16 18 16 17.5 15"/><circle cx="12" cy="12.5" r="6.5" fill="#FFFDF7"/><circle cx="9.8" cy="12" r="1" fill="#18181B" stroke="none"/><circle cx="14.2" cy="12" r="1" fill="#18181B" stroke="none"/><path d="M10.5 15.5C11.3 16.5 12.7 16.5 13.5 15.5"/></svg>`,
+      },
+      {
+        name: '小熊',
+        trait: '厚實溫暖、憨厚可靠、給人安全感',
+        cardTint: 'bg-candyMint',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7.5" r="2.8" fill="#FFE600"/><circle cx="17.5" cy="7.5" r="2.8" fill="#FFE600"/><circle cx="12" cy="13" r="6.8" fill="#FFFDF7"/><circle cx="9.8" cy="12.2" r="1" fill="#18181B" stroke="none"/><circle cx="14.2" cy="12.2" r="1" fill="#18181B" stroke="none"/><ellipse cx="12" cy="15" rx="2" ry="1.4" fill="#FF9E7D"/></svg>`,
+      },
+      {
+        name: '小鳥',
+        trait: '自由輕快、愛唱歌、視野開闊',
+        cardTint: 'bg-candyLavender',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="6.5" fill="#FFFDF7"/><path d="M17.5 11.5L21.5 13L17.5 14.5Z" fill="#FFE600"/><circle cx="12.5" cy="10.5" r="1" fill="#18181B" stroke="none"/><path d="M5 13L2 11M5 15L2 16"/></svg>`,
+      },
+      {
+        name: '大象',
+        trait: '記憶力好、溫和穩重、有大智慧',
+        cardTint: 'bg-candySky',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5" fill="#FFFDF7"/><path d="M5.5 9.5C3.5 9.5 3 13 4.5 15C5.2 16 6 15.5 6 14.5"/><path d="M18.5 9.5C20.5 9.5 21 13 19.5 15C18.8 16 18 15.5 18 14.5"/><path d="M12 14V18.5C12 19.8 13.5 20.5 14.5 19.5"/><circle cx="10" cy="11.5" r="1" fill="#18181B" stroke="none"/><circle cx="14" cy="11.5" r="1" fill="#18181B" stroke="none"/></svg>`,
+      },
+      {
+        name: '獅子',
+        trait: '勇敢自信、有領導氣場、不怕挑戰',
+        cardTint: 'bg-candyPeach',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="#FF9E7D"/><circle cx="12" cy="12.2" r="5.5" fill="#FFFDF7"/><circle cx="10.2" cy="11.5" r="1" fill="#18181B" stroke="none"/><circle cx="13.8" cy="11.5" r="1" fill="#18181B" stroke="none"/><path d="M10.8 14.5C11.5 15.2 12.5 15.2 13.2 14.5"/></svg>`,
+      },
+      {
+        name: '小狐狸',
+        trait: '聰明機智、點子多、帶點神祕感',
+        cardTint: 'bg-candyLemon',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10L6 4L10.5 8"/><path d="M19 10L18 4L13.5 8"/><path d="M5 10.5C5 16.5 12 20 12 20C12 20 19 16.5 19 10.5C19 8.5 15.5 7.5 12 7.5C8.5 7.5 5 8.5 5 10.5Z" fill="#FFFDF7"/><circle cx="9.8" cy="12" r="1" fill="#18181B" stroke="none"/><circle cx="14.2" cy="12" r="1" fill="#18181B" stroke="none"/></svg>`,
+      },
+      {
+        name: '小鹿',
+        trait: '溫柔敏感、優雅輕盈、心思細膩',
+        cardTint: 'bg-candyMint',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8L7 4M7 5.5L5.5 4.5"/><path d="M15 8L17 4M17 5.5L18.5 4.5"/><circle cx="12" cy="13.5" r="6" fill="#FFFDF7"/><circle cx="10" cy="13" r="1" fill="#18181B" stroke="none"/><circle cx="14" cy="13" r="1" fill="#18181B" stroke="none"/></svg>`,
+      },
+      {
+        name: '企鵝',
+        trait: '呆萌淡定、團結合作、反差感十足',
+        cardTint: 'bg-candySky',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="7" fill="#FFFDF7"/><circle cx="9.8" cy="11.5" r="1" fill="#18181B" stroke="none"/><circle cx="14.2" cy="11.5" r="1" fill="#18181B" stroke="none"/><path d="M10.5 14L12 16L13.5 14Z" fill="#FFE600"/></svg>`,
+      },
+      {
+        name: '小魚',
+        trait: '順流而行、靈活轉彎、自由自在',
+        cardTint: 'bg-candyLavender',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10.5" cy="12" rx="6.5" ry="4.5" fill="#FFFDF7"/><path d="M17 12L21.5 8.5V15.5L17 12Z" fill="#00D2B8"/><circle cx="8" cy="11" r="1" fill="#18181B" stroke="none"/></svg>`,
+      },
+      {
+        name: '烏龜',
+        trait: '慢慢來、耐力超強、穩紮穩打',
+        cardTint: 'bg-candyMint',
+        svg: `<svg class="w-5 h-5 text-lineInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15C5 10.5 8.2 8 12 8C15.8 8 19 10.5 19 15H5Z" fill="#00D2B8"/><path d="M19 13.5H21.5C22.2 13.5 22.5 14.5 21.8 15H19"/><path d="M7.5 15V17.5M16.5 15V17.5"/></svg>`,
+      },
+    ];
+
+    // 應用程式狀態
+    const appState = {
+      currentStep: 1,
+      trouble: '',
+      color: '',
+      animal: '',
+      nickname: '',
+      isNicknameCustomEdited: false,
+      highlightedColorRef: '',
+      highlightedAnimalRef: '',
+      latestSubmission: null,
+      isSubmitting: false,
+    };
+
+    /**
+     * 初始化頁面元件與事件監聽
+     */
+    function initApp() {
+      const troubleInput = document.getElementById('trouble-input');
+      if (troubleInput) {
+        troubleInput.addEventListener('input', (e) => {
+          appState.trouble = e.target.value;
+          updateTroubleCounter();
+          hideTroubleError();
+          updatePreview();
+        });
+      }
+
+      renderColorCards();
+      renderAnimalCards();
+      updateTroubleCounter();
+      updatePreview();
+      updateStepUI();
+    }
+
+    /**
+     * 渲染 12 種常見顏色參考卡片（4 欄 × 3 列網格，點擊自動帶入）
+     */
+    function renderColorCards() {
+      const container = document.getElementById('color-cards-grid');
+      if (!container) return;
+
+      container.innerHTML = COLOR_OPTIONS.map((item) => {
+        const isSelected = appState.highlightedColorRef === item.name;
+        const cardStyle = isSelected
+          ? `border-lineInk ${item.activeBg} shadow-softCard`
+          : 'border-lineInk bg-white hover:bg-candyCream';
+
+        return `
+          <button
+            type="button"
+            onclick="selectColorReference('${item.name}')"
+            class="text-left rounded-2xl border-2 p-3.5 transition-all cursor-pointer flex items-start gap-3 ${cardStyle}"
+          >
+            <span class="w-8 h-8 rounded-xl ${item.swatchClass} border-2 border-lineInk shrink-0 mt-0.5 flex items-center justify-center text-xs font-bold ${item.textBadgeClass}">
+              ${isSelected ? '✓' : ''}
+            </span>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-ink flex items-center gap-1.5">
+                <span>${item.name}</span>
+                ${isSelected ? '<span class="text-[11px] px-1.5 py-0.5 rounded-full bg-popYellow text-ink border border-lineInk">已帶入</span>' : ''}
+              </div>
+              <div class="text-xs text-mutedInk leading-relaxed mt-0.5">${item.feeling}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 渲染 12 種常見動物參考卡片（4 欄 × 3 列網格，點擊自動帶入）
+     */
+    function renderAnimalCards() {
+      const container = document.getElementById('animal-cards-grid');
+      if (!container) return;
+
+      container.innerHTML = ANIMAL_OPTIONS.map((item) => {
+        const isSelected = appState.highlightedAnimalRef === item.name;
+        const cardStyle = isSelected
+          ? `border-lineInk ${item.cardTint} shadow-softCard`
+          : 'border-lineInk bg-white hover:bg-candyCream';
+
+        return `
+          <button
+            type="button"
+            onclick="selectAnimalReference('${item.name}')"
+            class="text-left rounded-2xl border-2 p-3.5 transition-all cursor-pointer flex items-start gap-3 ${cardStyle}"
+          >
+            <div class="w-9 h-9 rounded-xl ${item.cardTint} border-2 border-lineInk shrink-0 flex items-center justify-center">
+              ${item.svg}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-ink flex items-center gap-1.5">
+                <span>${item.name}</span>
+                ${isSelected ? '<span class="text-[11px] px-1.5 py-0.5 rounded-full bg-popAqua text-ink border border-lineInk">已帶入</span>' : ''}
+              </div>
+              <div class="text-xs text-mutedInk leading-relaxed mt-0.5">${item.trait}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 點擊顏色卡片：自動帶入顏色輸入框並同步更新名稱與對話框預覽
+     */
+    function selectColorReference(colorName) {
+      appState.highlightedColorRef = colorName;
+      appState.color = colorName;
+
+      const colorInput = document.getElementById('color-input');
+      if (colorInput) colorInput.value = colorName;
+
+      const nickInput = document.getElementById('nickname-input');
+      if (!appState.isNicknameCustomEdited && nickInput) {
+        appState.nickname = `${appState.color.trim()}${appState.animal.trim()}`;
+        nickInput.value = appState.nickname;
+      }
+
+      hideNameError();
+      renderColorCards();
+      updatePreview();
+    }
+
+    /**
+     * 點擊動物卡片：自動帶入動物輸入框並同步更新名稱與對話框預覽
+     */
+    function selectAnimalReference(animalName) {
+      appState.highlightedAnimalRef = animalName;
+      appState.animal = animalName;
+
+      const animalInput = document.getElementById('animal-input');
+      if (animalInput) animalInput.value = animalName;
+
+      const nickInput = document.getElementById('nickname-input');
+      if (!appState.isNicknameCustomEdited && nickInput) {
+        appState.nickname = `${appState.color.trim()}${appState.animal.trim()}`;
+        nickInput.value = appState.nickname;
+      }
+
+      hideNameError();
+      renderAnimalCards();
+      updatePreview();
+    }
+
+    /**
+     * 處理顏色或動物輸入框手動修改
+     */
+    function handlePartsChange() {
+      const colorInput = document.getElementById('color-input');
+      const animalInput = document.getElementById('animal-input');
+      const nickInput = document.getElementById('nickname-input');
+
+      appState.color = colorInput ? colorInput.value : '';
+      appState.animal = animalInput ? animalInput.value : '';
+      appState.highlightedColorRef = appState.color.trim();
+      appState.highlightedAnimalRef = appState.animal.trim();
+
+      if (!appState.isNicknameCustomEdited && nickInput) {
+        appState.nickname = `${appState.color.trim()}${appState.animal.trim()}`;
+        nickInput.value = appState.nickname;
+      }
+
+      hideNameError();
+      renderColorCards();
+      renderAnimalCards();
+      updatePreview();
+    }
+
+    /**
+     * 處理完整名稱輸入框手動自由微調
+     */
+    function handleNicknameManualEdit() {
+      const nickInput = document.getElementById('nickname-input');
+      appState.nickname = nickInput ? nickInput.value : '';
+      appState.isNicknameCustomEdited = true;
+      hideNameError();
+      updatePreview();
+    }
+
+    /**
+     * 重新組合顏色＋動物名稱
+     */
+    function resetCombinedNickname() {
+      const combined = `${appState.color.trim()}${appState.animal.trim()}`;
+      if (!combined) {
+        showToast('請先填入顏色與動物，再重新組合喔！');
+        return;
+      }
+
+      appState.nickname = combined;
+      appState.isNicknameCustomEdited = false;
+      const nickInput = document.getElementById('nickname-input');
+      if (nickInput) nickInput.value = combined;
+
+      hideNameError();
+      updatePreview();
+      showToast(`已組合名稱：「${combined}」`);
+    }
+
+    /**
+     * 更新第一步煩惱字數統計
+     */
+    function updateTroubleCounter() {
+      const countEl = document.getElementById('trouble-count');
+      if (countEl) {
+        countEl.textContent = `${appState.trouble.length} / 300 字`;
+      }
+    }
+
+    function showTroubleError() {
+      document.getElementById('trouble-error')?.classList.remove('hidden');
+    }
+
+    function hideTroubleError() {
+      document.getElementById('trouble-error')?.classList.add('hidden');
+    }
+
+    function showNameError(message) {
+      const errEl = document.getElementById('name-error');
+      if (!errEl) return;
+      if (message) errEl.textContent = message;
+      errEl.classList.remove('hidden');
+    }
+
+    function hideNameError() {
+      document.getElementById('name-error')?.classList.add('hidden');
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner')?.classList.add('hidden');
+    }
+
+    /**
+     * 更新第二步即時對話框預覽
+     */
+    function updatePreview() {
+      const nickBadge = document.getElementById('preview-nickname-badge');
+      const nickText = document.getElementById('preview-nickname-text');
+      const troubleText = document.getElementById('preview-trouble-text');
+
+      const displayNick = appState.nickname.trim() || '尚未命名';
+      const displayTrouble = appState.trouble.trim() || '（尚未填寫煩惱內容）';
+
+      if (nickBadge) nickBadge.textContent = displayNick;
+      if (nickText) nickText.textContent = displayNick;
+      if (troubleText) {
+        troubleText.textContent = displayTrouble;
+        troubleText.classList.toggle('text-mutedInk', !appState.trouble.trim());
+        troubleText.classList.toggle('text-ink', Boolean(appState.trouble.trim()));
+      }
+    }
+
+    /**
+     * 前往第二步
+     */
+    function goToStep2() {
+      if (!appState.trouble.trim()) {
+        showTroubleError();
+        showToast('請先寫下一個煩惱或問題再按「下一步」喔！');
+        document.getElementById('trouble-input')?.focus();
+        return;
+      }
+      hideTroubleError();
+      navigateToStep(2);
+    }
+
+    /**
+     * 切換步驟（1: 寫下煩惱, 2: 顏色＋動物名稱, 3: 送出完成）
+     */
+    function navigateToStep(stepNumber) {
+      if (stepNumber === 2 && !appState.trouble.trim()) {
+        showTroubleError();
+        showToast('請先寫下一個煩惱或問題再進入第二步喔！');
+        stepNumber = 1;
+      }
+
+      if (stepNumber === 3 && !appState.latestSubmission) {
+        showToast('送出後即可看到完成畫面喔！');
+        stepNumber = appState.trouble.trim() ? 2 : 1;
+      }
+
+      appState.currentStep = stepNumber;
+      updateStepUI();
+      if (stepNumber === 2) {
+        updatePreview();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 更新各步驟區塊與上方進度指示樣式
+     */
+    function updateStepUI() {
+      [1, 2, 3].forEach((num) => {
+        const section = document.getElementById(`step-${num}`);
+        if (section) {
+          section.classList.toggle('hidden', appState.currentStep !== num);
+        }
+
+        const indicator = document.getElementById(`step-indicator-${num}`);
+        if (indicator) {
+          const badge = indicator.querySelector('span:first-child');
+          const isActive = appState.currentStep === num;
+          indicator.className = isActive
+            ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-ink border-2 border-lineInk shadow-softCard transition-all cursor-pointer'
+            : 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-mutedInk hover:text-ink transition-all cursor-pointer';
+
+          if (badge) {
+            badge.className = isActive
+              ? 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-popYellow text-ink border border-lineInk'
+              : 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-candyCream text-ink border border-lineInk';
+          }
+        }
+      });
+    }
+
+    /**
+     * 送出表單：每次送出都建立獨立 payload 並以 fetch(..., { mode: 'no-cors' }) 傳送
+     */
+    function submitTroubleForm() {
+      if (appState.isSubmitting) return;
+
+      const troubleTrimmed = appState.trouble.trim();
+      const colorTrimmed = appState.color.trim();
+      const animalTrimmed = appState.animal.trim();
+      const nickTrimmed = appState.nickname.trim();
+
+      if (!troubleTrimmed) {
+        showToast('煩惱內容空白，請回到第一步填寫喔！');
+        navigateToStep(1);
+        return;
+      }
+
+      if (!nickTrimmed) {
+        showNameError('請填寫你的「顏色 ＋ 動物」名稱（例如：藍色小兔子）喔！');
+        showToast('請先填寫「顏色＋動物」名稱再送出！');
+        document.getElementById('nickname-input')?.focus();
+        return;
+      }
+
+      hideNameError();
+      appState.isSubmitting = true;
+
+      try {
+        const now = new Date();
+        const timestamp = now.toISOString();
+        const timeLabel = now.toLocaleString('zh-Hant', {
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+
+        const payload = {
+          timestamp,
+          trouble: troubleTrimmed,
+          color: colorTrimmed,
+          animal: animalTrimmed,
+          nickname: nickTrimmed,
+        };
+
+        const submission = {
+          ...payload,
+          timeLabel,
+        };
+
+        appState.latestSubmission = submission;
+        renderSubmittedSummary(submission);
+        navigateToStep(3);
+
+        const endpoint = GOOGLE_SCRIPT_WEB_APP_URL.trim();
+        if (endpoint) {
+          fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8',
+            },
+            body: JSON.stringify(payload),
+          }).catch((err) => {
+            console.warn('背景傳送至 Google Script 時發生問題：', err);
+          });
+        }
+      } finally {
+        appState.isSubmitting = false;
+      }
+    }
+
+    /**
+     * 渲染第三步送出完成摘要
+     */
+    function renderSubmittedSummary(submission) {
+      const nickEl = document.getElementById('summary-nickname');
+      const troubleEl = document.getElementById('summary-trouble');
+      const timeEl = document.getElementById('summary-time');
+
+      if (nickEl) nickEl.textContent = submission.nickname;
+      if (troubleEl) troubleEl.textContent = submission.trouble;
+      if (timeEl) timeEl.textContent = submission.timeLabel;
+    }
+
+    /**
+     * 再填一個煩惱：重設單次送出狀態並回到第一步，確保下一次送出為獨立一筆資料
+     */
+    function startNewTrouble() {
+      appState.trouble = '';
+      appState.latestSubmission = null;
+      appState.isSubmitting = false;
+      appState.highlightedColorRef = '';
+      appState.highlightedAnimalRef = '';
+
+      const troubleInput = document.getElementById('trouble-input');
+      if (troubleInput) troubleInput.value = '';
+
+      updateTroubleCounter();
+      hideTroubleError();
+      hideToast();
+      renderColorCards();
+      renderAnimalCards();
+      updatePreview();
+      navigateToStep(1);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
